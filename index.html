@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K Click's Studio | Premium Photography & Video Production</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF8F4;
+    --warm-white: #FFFFFF;
+    --charcoal: #1C1C1E;
+    --dark-gray: #3A3A3C;
+    --mid-gray: #6B6B6D;
+    --light-gray: #AEAEB2;
+    --border: #E5E0D8;
+    --gold: #B8966A;
+    --gold-light: #D4B896;
+    --accent: #C4A882;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  ::-webkit-scrollbar{
+    display: none;
+  }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: rgba(250,248,244,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.07); }
+
+  .nav-logo {
+    height: 90px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+  }
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+    align-items: center;
+  }
+  .nav-links a {
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--dark-gray);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -3px; left: 0; right: 100%;
+    height: 1px;
+    background: var(--gold);
+    transition: right 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { right: 0; }
+
+  .nav-cta {
+    background: var(--charcoal);
+    color: #fff !important;
+    padding: 0.6rem 1.5rem;
+    border-radius: 2px;
+    font-size: 0.78rem !important;
+    letter-spacing: 0.14em;
+  }
+  .nav-cta::after { display: none; }
+  .nav-cta:hover { background: var(--gold) !important; color: #fff !important; }
+
+  .hamburger {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.5rem;
+    color: var(--charcoal);
+    padding: 4px;
+  }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 70px; left: 0; right: 0;
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+    padding: 1.5rem 5%;
+    z-index: 999;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    font-size: 0.9rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--dark-gray);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 100px 5% 60px;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -20%; right: -10%;
+    width: 60vw; height: 120vh;
+    background: linear-gradient(135deg, #F0EBE0 0%, #E8DFD0 100%);
+    border-radius: 40% 0 0 40%;
+    z-index: 0;
+  }
+
+  .hero-text { position: relative; z-index: 1; }
+
+  .hero-eyebrow {
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 40px; height: 1px;
+    background: var(--gold);
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--charcoal);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--mid-gray);
+    line-height: 1.8;
+    max-width: 440px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .btn-primary {
+    background: var(--charcoal);
+    color: #fff;
+    padding: 0.9rem 2.2rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-family: 'Jost', sans-serif;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 2px;
+  }
+  .btn-primary:hover { background: var(--gold); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--charcoal);
+    padding: 0.9rem 2.2rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    font-family: 'Jost', sans-serif;
+    font-weight: 500;
+    border: 1px solid var(--charcoal);
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 2px;
+  }
+  .btn-outline:hover { background: var(--charcoal); color: #fff; }
+
+  .hero-image-col {
+    position: relative;
+    z-index: 1;
+    opacity: 0;
+    animation: fadeIn 1s 0.5s forwards;
+  }
+
+  .hero-main-img {
+    width: 100%;
+    height: 580px;
+    object-fit: cover;
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    display: block;
+    background: linear-gradient(160deg, #D4B896 0%, #A0826A 50%, #6B4F3A 100%);
+    position: relative;
+    overflow: hidden;
+    animation: morphBlob 8s ease-in-out infinite;
+  }
+
+  .hero-img-placeholder {
+    width: 100%;
+    height: 580px;
+    background: linear-gradient(160deg, #E8DDD0 0%, #C4A882 50%, #8B6B4F 100%);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 1rem;
+    color: rgba(255,255,255,0.8);
+  }
+  .hero-img-placeholder i { font-size: 3rem; }
+  .hero-img-placeholder p { font-size: 0.9rem; letter-spacing: 0.1em; }
+
+  .hero-badge {
+    position: absolute;
+    bottom: -20px; left: -30px;
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    padding: 1rem 1.4rem;
+    border-radius: 4px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+  }
+  .hero-badge-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 600;
+    color: var(--charcoal);
+    line-height: 1;
+  }
+  .hero-badge-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+    margin-top: 3px;
+  }
+
+  .scroll-indicator {
+    position: absolute;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--light-gray);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    animation: bounce 2s infinite;
+  }
+  .scroll-indicator i { font-size: 1rem; }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 100px 5%; }
+
+  .section-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .section-eyebrow::before {
+    content: '';
+    width: 30px; height: 1px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    color: var(--charcoal);
+    line-height: 1.2;
+    margin-bottom: 1.2rem;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  .section-sub {
+    color: var(--mid-gray);
+    font-size: 0.95rem;
+    line-height: 1.8;
+    font-weight: 300;
+    max-width: 560px;
+  }
+
+  /* ── ABOUT ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    margin-top: 4rem;
+  }
+
+  .about-img-stack {
+    position: relative;
+    height: 520px;
+  }
+
+  .about-img-main {
+    width: 75%;
+    height: 420px;
+    background: linear-gradient(145deg, #D4C4B0 0%, #A08060 100%);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.6);
+    font-size: 2rem;
+    position: absolute;
+    top: 0; right: 0;
+  }
+
+  .about-img-accent {
+    width: 55%;
+    height: 260px;
+    background: linear-gradient(145deg, #C4B4A0 0%, #8B7060 100%);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.6);
+    font-size: 1.5rem;
+    position: absolute;
+    bottom: 0; left: 0;
+    border: 6px solid var(--cream);
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .about-stat {
+    padding: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--warm-white);
+  }
+  .about-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .about-stat-label {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+    margin-top: 0.4rem;
+    font-weight: 400;
+  }
+
+  .about-features {
+    list-style: none;
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .about-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    font-size: 0.9rem;
+    color: var(--dark-gray);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+  .about-features li i {
+    color: var(--gold);
+    font-size: 1rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* ── SERVICES ── */
+  .services-section { background: var(--charcoal); }
+  .services-section .section-title { color: #fff; }
+  .services-section .section-sub { color: var(--light-gray); }
+  .services-section .section-eyebrow { color: var(--gold-light); }
+  .services-section .section-eyebrow::before { background: var(--gold-light); }
+
+  .services-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4rem;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: rgba(255,255,255,0.08);
+  }
+
+  .service-card {
+    background: var(--charcoal);
+    padding: 2.5rem;
+    transition: background 0.3s;
+    cursor: default;
+  }
+  .service-card:hover { background: #2C2C2E; }
+
+  .service-icon {
+    width: 52px; height: 52px;
+    border: 1px solid var(--gold);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+  }
+
+  .service-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    color: #fff;
+    margin-bottom: 0.6rem;
+    font-weight: 400;
+  }
+
+  .service-desc {
+    font-size: 0.85rem;
+    color: var(--light-gray);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+
+  /* ── PACKAGES ── */
+  .packages-section { background: var(--warm-white); }
+
+  .packages-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 4rem;
+  }
+
+  .package-card {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    background: var(--cream);
+  }
+  .package-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+  }
+  .package-card.featured {
+    border-color: var(--gold);
+    background: var(--charcoal);
+  }
+
+  .package-header {
+    padding: 2rem 2rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .package-card.featured .package-header {
+    border-color: rgba(255,255,255,0.1);
+  }
+
+  .package-badge {
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  .package-card.featured .package-badge { color: var(--gold-light); }
+
+  .package-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+    color: var(--charcoal);
+    margin-bottom: 0.5rem;
+  }
+  .package-card.featured .package-name { color: #fff; }
+
+  .package-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: var(--gold);
+  }
+
+  .package-body { padding: 1.5rem 2rem 2rem; }
+
+  .package-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+  .package-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    font-size: 0.85rem;
+    color: var(--dark-gray);
+    line-height: 1.5;
+    font-weight: 300;
+  }
+  .package-card.featured .package-features li { color: var(--light-gray); }
+  .package-features li i {
+    color: var(--gold);
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .package-cta {
+    display: block;
+    text-align: center;
+    margin-top: 1.8rem;
+    padding: 0.85rem;
+    border: 1px solid var(--charcoal);
+    border-radius: 2px;
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s;
+  }
+  .package-card.featured .package-cta {
+    border-color: var(--gold);
+    background: var(--gold);
+    color: #fff;
+  }
+  .package-cta:hover {
+    background: var(--charcoal);
+    color: #fff;
+  }
+  .package-card.featured .package-cta:hover {
+    background: var(--gold-light);
+    border-color: var(--gold-light);
+  }
+
+  /* ── PORTFOLIO ── */
+  .portfolio-filter {
+    display: flex;
+    gap: 0.5rem;
+    margin: 3rem 0 2rem;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    padding: 0.5rem 1.3rem;
+    font-size: 0.76rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--mid-gray);
+    cursor: pointer;
+    border-radius: 2px;
+    font-family: 'Jost', sans-serif;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  .filter-btn.active, .filter-btn:hover {
+    background: var(--charcoal);
+    color: #fff;
+    border-color: var(--charcoal);
+  }
+
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+
+  .portfolio-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+    cursor: pointer;
+    aspect-ratio: 4/5;
+  }
+  .portfolio-item:nth-child(2) { grid-row: span 2; aspect-ratio: auto; min-height: 520px; }
+
+  .portfolio-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+  }
+
+  .portfolio-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0.8rem;
+    color: rgba(255,255,255,0.7);
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    transition: transform 0.5s;
+  }
+  .portfolio-placeholder i { font-size: 2rem; }
+
+  .p1 { background: linear-gradient(145deg, #D4C4B0, #8B7060); }
+  .p2 { background: linear-gradient(145deg, #B0C4D4, #607080); }
+  .p3 { background: linear-gradient(145deg, #C4D4B0, #708060); }
+  .p4 { background: linear-gradient(145deg, #D4B0C4, #806070); }
+  .p5 { background: linear-gradient(145deg, #D4D4B0, #808060); }
+  .p6 { background: linear-gradient(145deg, #C4B0D4, #706080); }
+
+  .portfolio-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(28,28,30,0.9) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    display: flex;
+    align-items: flex-end;
+    padding: 1.5rem;
+  }
+  .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+  .portfolio-item:hover .portfolio-placeholder,
+  .portfolio-item:hover .portfolio-thumb { transform: scale(1.04); }
+
+  .portfolio-overlay-text h3 {
+    font-family: 'Cormorant Garamond', serif;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 400;
+  }
+  .portfolio-overlay-text p {
+    color: var(--gold-light);
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-section { background: var(--cream); }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 4rem;
+  }
+
+  .testimonial-card {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2rem;
+    transition: box-shadow 0.3s;
+  }
+  .testimonial-card:hover { box-shadow: 0 10px 30px rgba(0,0,0,0.06); }
+
+  .testimonial-stars {
+    color: var(--gold);
+    font-size: 0.8rem;
+    margin-bottom: 1rem;
+    display: flex;
+    gap: 2px;
+  }
+
+  .testimonial-text {
+    font-size: 0.92rem;
+    color: var(--dark-gray);
+    line-height: 1.8;
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+  .testimonial-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    color: #fff;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+  .testimonial-name {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--charcoal);
+  }
+  .testimonial-event {
+    font-size: 0.75rem;
+    color: var(--light-gray);
+  }
+
+  /* ── CONTACT ── */
+  .contact-section { background: var(--warm-white); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 5rem;
+    margin-top: 4rem;
+    align-items: start;
+  }
+
+  .contact-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: var(--charcoal);
+    margin-bottom: 1rem;
+  }
+  .contact-info p {
+    font-size: 0.9rem;
+    color: var(--mid-gray);
+    line-height: 1.8;
+    font-weight: 300;
+    margin-bottom: 2rem;
+  }
+
+  .contact-details {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    margin-bottom: 2.5rem;
+  }
+  .contact-details li {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    font-size: 0.88rem;
+    color: var(--dark-gray);
+  }
+  .contact-detail-icon {
+    width: 38px; height: 38px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-size: 1rem;
+    flex-shrink: 0;
+    background: var(--cream);
+  }
+  .contact-detail-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--light-gray);
+    margin-bottom: 2px;
+  }
+  .contact-detail-value { font-weight: 500; }
+
+  .social-links {
+    display: flex;
+    gap: 0.8rem;
+  }
+  .social-link {
+    width: 40px; height: 40px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--mid-gray);
+    text-decoration: none;
+    font-size: 1rem;
+    transition: all 0.2s;
+  }
+  .social-link:hover {
+    background: var(--charcoal);
+    color: #fff;
+    border-color: var(--charcoal);
+  }
+
+  /* ── FORM ── */
+  .enquiry-form {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2.5rem;
+  }
+
+  .form-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: var(--charcoal);
+    margin-bottom: 1.8rem;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+  }
+  .form-group label {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+    font-weight: 500;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--border);
+    background: var(--warm-white);
+    border-radius: 2px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.9rem;
+    color: var(--charcoal);
+    outline: none;
+    transition: border-color 0.2s;
+    appearance: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--gold);
+  }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+
+  .form-submit {
+    width: 100%;
+    padding: 1rem;
+    background: var(--charcoal);
+    color: #fff;
+    border: none;
+    border-radius: 2px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+  }
+  .form-submit:hover { background: var(--gold); }
+
+  .form-success {
+    display: none;
+    text-align: center;
+    padding: 2rem;
+    color: var(--gold);
+  }
+  .form-success i { font-size: 2.5rem; margin-bottom: 0.8rem; display: block; }
+  .form-success h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    color: var(--charcoal);
+    margin-bottom: 0.5rem;
+  }
+  .form-success p { font-size: 0.88rem; color: var(--mid-gray); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal);
+    color: var(--light-gray);
+    padding: 4rem 5% 2rem;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+  }
+
+  .footer-brand p {
+    font-size: 0.85rem;
+    line-height: 1.8;
+    font-weight: 300;
+    margin-top: 1rem;
+    max-width: 280px;
+  }
+
+  .footer-col h4 {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 1.2rem;
+    font-weight: 600;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+  .footer-links a {
+    font-size: 0.85rem;
+    color: var(--light-gray);
+    text-decoration: none;
+    font-weight: 300;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold-light); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.8rem;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+  .footer-bottom a { color: var(--gold-light); text-decoration: none; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(6px); }
+  }
+  @keyframes morphBlob {
+    0% {
+      border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    }
+    50% {
+      border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%;
+    }
+    100% {
+      border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s, transform 0.7s;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .portfolio-grid { grid-template-columns: repeat(3, 1fr); }
+    .packages-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 768px) {
+    .nav-logo { height: 48px; }
+    .nav-links { display: none; }
+    .hamburger { display: block; }
+
+    .hero {
+      grid-template-columns: 1fr;
+      padding: 90px 5% 60px;
+      text-align: center;
+    }
+    .hero::before { display: none; }
+    .hero-eyebrow { justify-content: center; }
+    .hero-desc { margin: 0 auto 2.5rem; }
+    .hero-actions { justify-content: center; }
+    .hero-main-img { height: 380px; }
+    .hero-img-placeholder { height: 340px; }
+    .hero-badge { display: none; }
+
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .about-img-stack { height: 300px; }
+    .about-img-main { width: 85%; height: 260px; }
+    .about-img-accent { width: 60%; height: 180px; }
+
+    .services-grid { grid-template-columns: 1fr; }
+    .packages-grid { grid-template-columns: 1fr; }
+
+    .portfolio-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .portfolio-item:nth-child(2) { grid-row: auto; min-height: 0; aspect-ratio: 4/5; }
+
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+
+    section { padding: 70px 5%; }
+  }
+
+  @media (max-width: 480px) {
+    .portfolio-grid { grid-template-columns: 1fr; }
+    .portfolio-item:nth-child(2) { aspect-ratio: 4/5; min-height: 0; }
+  }
+
+  /* ── PRELOADER ── */
+  #preloader {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: var(--cream);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.8s cubic-bezier(0.77, 0, 0.175, 1), visibility 0.8s;
+  }
+  #preloader.fade-out {
+    opacity: 0;
+    visibility: hidden;
+  }
+  .loader-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+  .logo-wrapper {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .loader-logo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  /* Shining Sweep Effect */
+  .logo-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0; left: -150%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.8) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    transform: skewX(-25deg);
+    animation: shineSweep 2s infinite ease-in-out;
+  }
+  @keyframes shineSweep {
+    0% { left: -150%; }
+    50% { left: 150%; }
+    100% { left: 150%; }
+  }
+  /* Progress line indicator */
+  .loader-line {
+    width: 120px;
+    height: 2px;
+    background: var(--border);
+    border-radius: 1px;
+    overflow: hidden;
+    position: relative;
+  }
+  .loader-progress {
+    width: 0;
+    height: 100%;
+    background: var(--gold);
+    position: absolute;
+    top: 0; left: 0;
+    animation: loadProgress 1.6s cubic-bezier(0.1, 0.8, 0.1, 1) forwards;
+  }
+  @keyframes loadProgress {
+    0% { width: 0; }
+    100% { width: 100%; }
+  }
+ 
+</style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="loader-content">
+    <div class="logo-wrapper">
+      <img src="./image-removebg-preview.png" alt="K Click's Studio Logo" class="loader-logo">
+    </div>
+    <div class="loader-line">
+      <div class="loader-progress"></div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="mainNav">
+<img src="./image-removebg-preview.png"class="nav-logo overflow-hidden" alt="logo" width="160" height="160">
+    <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#contact" class="nav-cta">Book Now</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Menu">
+    <i class="bi bi-list" id="hamIcon"></i>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#services" onclick="closeMobile()">Services</a>
+  <a href="#packages" onclick="closeMobile()">Packages</a>
+  <a href="#portfolio" onclick="closeMobile()">Portfolio</a>
+  <a href="#contact" onclick="closeMobile()">Book Now</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <div class="hero-eyebrow">Premium Photography</div>
+    <h1>Where Moments<br>Become <em>Stories</em></h1>
+    <p class="hero-desc">
+      K Click's Studio captures the emotions, the laughter, and the tears that make your story unforgettable. Based in Chennai — available worldwide.
+    </p>
+    <div class="hero-actions">
+      <a href="#portfolio" class="btn-primary">
+        <i class="bi bi-play-circle"></i> View Portfolio
+      </a>
+      <a href="#contact" class="btn-outline">
+        <i class="bi bi-calendar3"></i> Book a Session
+      </a>
+    </div>
+  </div>
+  <div class="hero-image-col">
+    <img src="https://instagram.fixm4-2.fna.fbcdn.net/v/t51.82787-15/589198489_18412808959184084_3010628348322580844_n.heic?stp=dst-jpg_e35_tt6&_nc_cat=109&ig_cache_key=Mzc3NTI0MDA0NzY0Mjc2MjQ4OQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=SrmNu9TX0osQ7kNvwG9HXMc&_nc_oc=AdqboZM-gKc2m4B9qcYiRU2HtkNyKqdZ2_cGtJPhfJgY9wyEcjAJtoajpHfrnBRNGZdIgJWWj1H6aVsW1nOy3OLT&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=instagram.fixm4-2.fna&_nc_gid=xxfyVKvYsEItLJAt2kiLIA&_nc_ss=7a22e&oh=00_Af5stu5G9v-kiYDWmBEW7CbHdmRkhvmYTVPkPnwn0qakIQ&oe=6A1F7766" alt="Premium Photography" class="hero-main-img">
+    <!-- <div class="hero-badge">
+      <div class="hero-badge-num">156+</div>
+      <div class="hero-badge-label">Projects Delivered</div>
+    </div> -->
+  </div>
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <i class="bi bi-chevron-down"></i>
+  </div>
+</section>
+<!-- PORTFOLIO -->
+<section id="portfolio" style="background: var(--cream);">
+  <div class="section-eyebrow">Our Work</div>
+  <div class="section-title">Captured <em>Memories</em></div>
+  <p class="section-sub">A glimpse into the stories we've had the honour of preserving — weddings, portraits, events, and beyond.</p>
+
+  <div class="portfolio-filter">
+    <button class="filter-btn active" onclick="filterPortfolio(this,'all')">All</button>
+    <button class="filter-btn" onclick="filterPortfolio(this,'wedding')">Weddings</button>
+    <button class="filter-btn" onclick="filterPortfolio(this,'portrait')">Portraits</button>
+    <button class="filter-btn" onclick="filterPortfolio(this,'events')">Events</button>
+    <button class="filter-btn" onclick="filterPortfolio(this,'outdoor')">Outdoor</button>
+  </div>
+
+  <div class="portfolio-grid" id="portfolioGrid">
+    <div class="portfolio-item reveal" data-cat="wedding">
+      <img src="https://media.gettyimages.com/id/1446896387/photo/romantic-outdoor-shooting-with-bride-and-groom-in-a-field-in-summer.jpg?s=612x612&w=0&k=20&c=dWNuaaNSwoDV6OUCZ_VLzT4ALFKCB8nMUq56ctg9DO8=" alt="Wedding Ceremony" class="portfolio-thumb">
+      <div class="portfolio-overlay"><div class="portfolio-overlay-text"><h3>Sacred Moments</h3><p>Wedding</p></div></div>
+    </div>
+    <div class="portfolio-item reveal reveal-delay-1" data-cat="outdoor">
+      <img src="https://media.gettyimages.com/id/494835268/photo/jalandhar-india-the-newly-wedded-couple-indian-cricketer-harbharjan-singh-and-geeta-basra.jpg?s=612x612&w=0&k=20&c=o_Vo5DJ0T4UXCnkPXMlpOW1aOlKSiKJLmZEntOyPp_o=" alt="Pre-Wedding Shoot" class="portfolio-thumb">
+      <div class="portfolio-overlay"><div class="portfolio-overlay-text"><h3>Golden Hour</h3><p>Pre-Wedding</p></div></div>
+    </div>
+    <div class="portfolio-item reveal reveal-delay-2" data-cat="portrait">
+      <img src="https://instagram.fixm4-1.fna.fbcdn.net/v/t51.82787-15/569208151_18406314538184084_5456742304136475071_n.heic?stp=dst-jpg_e35_tt6&_nc_cat=101&ig_cache_key=Mzc0OTc3NDA2NDI3NDg3MzcwOQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkNBUk9VU0VMX0lURU0ueHBpZHMuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=BfGYzpAh3aQQ7kNvwEnTEGk&_nc_oc=AdoLgWEnHw5NghSZrN8W_HVi7eFqCerd8T24Y2pvSUeJeFojCbZ_iueclL8rAct7TaYkymeLAVDAXzgNNFURMq68&_nc_ad=z-m&_nc_cid=0&_nc_zt=23&_nc_ht=instagram.fixm4-1.fna&_nc_gid=xxfyVKvYsEItLJAt2kiLIA&_nc_ss=7a22e&oh=00_Af53_kEbSLCb_0Ozia5QGFRRvSpsmvc803e9nPwtkGqXDA&oe=6A1F62AE" alt="Portrait Session" class="portfolio-thumb">
+      <div class="portfolio-overlay"><div class="portfolio-overlay-text"><h3>Portraits</h3><p>Fine Art</p></div></div>
+    </div>
+    <div class="portfolio-item reveal reveal-delay-1" data-cat="wedding">
+      <img src="https://media.gettyimages.com/id/2150020559/photo/london-england-middle-temple-hall-a-film-fashion-shoot-location-wedding-venue-celebrates-best.jpg?s=612x612&w=0&k=20&c=yxzyG0SuR00F4YC9_1JGaVsXPkx3wioFUm2abRtkto4=" alt="Reception Night" class="portfolio-thumb">
+      <div class="portfolio-overlay"><div class="portfolio-overlay-text"><h3>Reception Night</h3><p>Wedding</p></div></div>
+    </div>
+    <!-- <div class="portfolio-item reveal reveal-delay-2" data-cat="events">
+      <div class="portfolio-placeholder p5"><i class="bi bi-mortarboard"></i><span>College Events</span></div>
+      <div class="portfolio-overlay"><div class="portfolio-overlay-text"><h3>Cultural Fest</h3><p>Events</p></div></div>
+    </div> -->
+    <div class="portfolio-item reveal reveal-delay-3" data-cat="outdoor">
+      <img src="https://media.gettyimages.com/id/1243000234/photo/topshot-a-couple-poses-for-a-wedding-photo-shoot-on-the-bund-promenade-along-the-huangpu.jpg?s=612x612&w=0&k=20&c=L2GVAl3fJy7YhjlFsDskunoSz9lip8f0KFywlL8NmvU=" alt="Destination Shoot" class="portfolio-thumb">
+      <div class="portfolio-overlay"><div class="portfolio-overlay-text"><h3>Destination</h3><p>Outdoor</p></div></div>
+    </div>
+    <div class="portfolio-item reveal reveal-delay-2" data-cat="portrait">
+      <img src="https://media.gettyimages.com/id/1446896014/photo/black-and-white-photo-of-bride-and-groom-take-selfie-on-wedding-day.jpg?s=612x612&w=0&k=20&c=AMkrgq2T-ObyEqBiqbRZbxuVoKnyXhgkrNUYGp4s-u4=" alt="Fashion Shoot" class="portfolio-thumb">
+      <div class="portfolio-overlay"><div class="portfolio-overlay-text"><h3>Editorial Portraits</h3><p>Fashion</p></div></div>
+    </div>
+    <div class="portfolio-item reveal reveal-delay-3" data-cat="outdoor">
+      <img src="https://media.gettyimages.com/id/2216048086/photo/a-couple-in-traditional-costumes-pose-for-a-wedding-photo-shoot-at-the-forbidden-city-in.jpg?s=612x612&w=0&k=20&c=Px0CkdoHZopFfACv-LEl2bgAQ4CukPyj58Frwf59qj4=" alt="Traditional Shoot" class="portfolio-thumb">
+      <div class="portfolio-overlay"><div class="portfolio-overlay-text"><h3>Imperial Heritage</h3><p>Outdoor</p></div></div>
+    </div>
+  </div>
+</section>
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-eyebrow">Our Story</div>
+  <div class="about-grid">
+    <div class="about-img-stack reveal">
+      <img src="https://media.gettyimages.com/id/112768221/photo/diana-princess-of-wales-in-her-wedding-dress-at-buckingham-palace-london-after-her-wedding.jpg?s=612x612&w=0&k=20&c=5c93wynLk7vzoFBADI4MChlkngYAonMWdg-2CV1zgvE=" class="about-img-main" style="object-fit: cover;" alt="Princess Diana Wedding Dress">
+      <img src="https://media.gettyimages.com/id/113285707/photo/london-prince-william-duke-of-cambridge-and-catherine-duchess-of-cambridge-pose-for-an.jpg?s=612x612&w=0&k=20&c=LcXIEuTPl1cUeZc8RX6Jmj4gvY7G-T3Wrp3JGYx6P48=" class="about-img-accent" style="object-fit: cover;" alt="Prince William and Kate Middleton Wedding">
+    </div>
+    <div>
+      <div class="section-title reveal">Premium <em>Artistry</em><br>Through Every Lens</div>
+      <p class="section-sub reveal reveal-delay-1">
+        K Click's Studio is Chennai's premier photography and video production house. With an eye for authentic emotion and cinematic storytelling, we transform your most cherished milestones into timeless visual narratives.
+      </p>
+      <ul class="about-features reveal reveal-delay-2">
+        <li><i class="bi bi-check-circle-fill"></i> Over 5 years of premium photography expertise across weddings, portraits, and commercial projects.</li>
+        <li><i class="bi bi-check-circle-fill"></i> State-of-the-art equipment including drones, cinematic cameras, and professional lighting rigs.</li>
+        <li><i class="bi bi-check-circle-fill"></i> Dual photography & videography team ensuring no moment goes uncaptured.</li>
+        <li><i class="bi bi-check-circle-fill"></i> Available Worldwide — from Chennai to your destination of choice.</li>
+      </ul>
+      <div class="about-stats reveal reveal-delay-3">
+        <div class="about-stat">
+          <div class="about-stat-num">156+</div>
+          <div class="about-stat-label">Projects Completed</div>
+        </div>
+        <div class="about-stat">
+          <div class="about-stat-num">3.5K</div>
+          <div class="about-stat-label">Happy Followers</div>
+        </div>
+        <div class="about-stat">
+          <div class="about-stat-num">5+</div>
+          <div class="about-stat-label">Years Experience</div>
+        </div>
+        <div class="about-stat">
+          <div class="about-stat-num">100%</div>
+          <div class="about-stat-label">Client Satisfaction</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="services-header">
+    <div>
+      <div class="section-eyebrow">What We Offer</div>
+      <div class="section-title" style="color:#fff">Our <em style="color:var(--gold-light)">Expertise</em></div>
+    </div>
+    <p class="section-sub">Every frame we create tells your unique story with craft, care, and cinematic beauty.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon"><i class="bi bi-hearts"></i></div>
+      <div class="service-name">Wedding Photography</div>
+      <p class="service-desc">Traditional & candid wedding coverage capturing every ritual, emotion, and celebration with timeless elegance.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-icon"><i class="bi bi-camera-video"></i></div>
+      <div class="service-name">Cinematic Videography</div>
+      <p class="service-desc">Cinematic wedding films & highlight reels that feel like a movie — complete with edited outdoor sessions.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-icon"><i class="bi bi-person-arms-up"></i></div>
+      <div class="service-name">Pre & Post Wedding</div>
+      <p class="service-desc">Intimate pre-wedding shoots and post-wedding sessions at scenic outdoor locations of your choice.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <div class="service-icon"><i class="bi bi-mortarboard"></i></div>
+      <div class="service-name">College & Events</div>
+      <p class="service-desc">Dynamic coverage for college fests, cultural events, corporate gatherings, and brand activations.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-icon"><i class="bi bi-drone"></i></div>
+      <div class="service-name">Aerial Drone Shoots</div>
+      <p class="service-desc">Breathtaking aerial perspectives and drone videography to add a cinematic dimension to your memories.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-icon"><i class="bi bi-book-half"></i></div>
+      <div class="service-name">Premium Albums</div>
+      <p class="service-desc">Dual premium synthetic albums, photo frames, and keepsake products crafted with finest quality prints.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="packages-section" id="packages">
+  <div class="section-eyebrow">Wedding Packages</div>
+  <div class="section-title">Choose Your <em>Perfect</em> Package</div>
+  <p class="section-sub">All-inclusive wedding photography and videography packages tailored to capture every precious moment.</p>
+
+  <div class="packages-grid">
+    <!-- Elegance Suite -->
+    <div class="package-card reveal">
+      <div class="package-header">
+        <div class="package-badge">Elegance Suite</div>
+        <div class="package-name">Elegance</div>
+        <div class="package-price">₹60,000</div>
+      </div>
+      <div class="package-body">
+        <ul class="package-features">
+          <li><i class="bi bi-check-lg"></i> Traditional Photography (1)</li>
+          <li><i class="bi bi-check-lg"></i> Traditional Videography (1)</li>
+          <li><i class="bi bi-check-lg"></i> Candid Photography (1)</li>
+          <li><i class="bi bi-check-lg"></i> One Outdoor Shoot (Pre/Post)</li>
+          <li><i class="bi bi-check-lg"></i> Synthetic Album (50 sheets)</li>
+          <li><i class="bi bi-check-lg"></i> Edited Video with Pendrive</li>
+          <li><i class="bi bi-gift"></i> <strong>Complimentary:</strong> Photo Frame + E-Invite</li>
+        </ul>
+        <a href="#contact" class="package-cta">Book This Package</a>
+      </div>
+    </div>
+
+    <!-- Grand Suite (Featured) -->
+    <div class="package-card featured reveal reveal-delay-1">
+      <div class="package-header">
+        <div class="package-badge">⭐ Most Popular</div>
+        <div class="package-name">Grand</div>
+        <div class="package-price">₹75,000</div>
+      </div>
+      <div class="package-body">
+        <ul class="package-features">
+          <li><i class="bi bi-check-lg"></i> Traditional Photography (1)</li>
+          <li><i class="bi bi-check-lg"></i> Traditional Videography (1)</li>
+          <li><i class="bi bi-check-lg"></i> Candid Photography (1)</li>
+          <li><i class="bi bi-check-lg"></i> One Outdoor Shoot (Pre/Post)</li>
+          <li><i class="bi bi-check-lg"></i> Dual Premium Synthetic Album (60 sheets — 30+30)</li>
+          <li><i class="bi bi-check-lg"></i> Edited Video with Pendrive</li>
+          <li><i class="bi bi-gift"></i> <strong>Complimentary:</strong> Photo Frame + E-Invite</li>
+        </ul>
+        <a href="#contact" class="package-cta">Book This Package</a>
+      </div>
+    </div>
+
+    <!-- Royal Suite -->
+    <div class="package-card reveal reveal-delay-2">
+      <div class="package-header">
+        <div class="package-badge">Royal Suite</div>
+        <div class="package-name">Royal</div>
+        <div class="package-price">₹1,20,000</div>
+      </div>
+      <div class="package-body">
+        <ul class="package-features">
+          <li><i class="bi bi-check-lg"></i> Traditional Photography (1)</li>
+          <li><i class="bi bi-check-lg"></i> Traditional Videography (1)</li>
+          <li><i class="bi bi-check-lg"></i> Candid Photography (1)</li>
+          <li><i class="bi bi-check-lg"></i> Dual Outdoor Shoot (Pre & Post)</li>
+          <li><i class="bi bi-check-lg"></i> Drone Session (2)</li>
+          <li><i class="bi bi-check-lg"></i> Dual Premium Synthetic Album (72 sheets — 32+40)</li>
+          <li><i class="bi bi-check-lg"></i> Led Wall Session (2)</li>
+          <li><i class="bi bi-check-lg"></i> Edited Highlight Video (1)</li>
+          <li><i class="bi bi-check-lg"></i> Edited Outdoor Highlights Video</li>
+          <li><i class="bi bi-gift"></i> <strong>Complimentary:</strong> Photo Frame + Photo & Video E-Invite</li>
+        </ul>
+        <a href="#contact" class="package-cta">Book This Package</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div style="text-align:center;max-width:560px;margin:0 auto;">
+    <div class="section-eyebrow" style="justify-content:center;">Client Stories</div>
+    <div class="section-title">What Our <em>Clients</em> Say</div>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <div class="testimonial-stars">
+        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+      </div>
+      <p class="testimonial-text">"K Click's Studio exceeded every expectation. Our wedding album is absolutely breathtaking — they captured emotions we didn't even know were happening."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">RK</div>
+        <div>
+          <div class="testimonial-name">Ramesh & Kavitha</div>
+          <div class="testimonial-event">Wedding — Chennai</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-1">
+      <div class="testimonial-stars">
+        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+      </div>
+      <p class="testimonial-text">"The pre-wedding shoot was a dream come true. The team was so professional and creative. Every single photo looks like it's from a magazine."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">AS</div>
+        <div>
+          <div class="testimonial-name">Aravind & Swetha</div>
+          <div class="testimonial-event">Pre-Wedding — Pondicherry</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-2">
+      <div class="testimonial-stars">
+        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+      </div>
+      <p class="testimonial-text">"Hired for our college cultural fest and the results were stunning. They worked tirelessly across the whole event. Highly recommend!"</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">PJ</div>
+        <div>
+          <div class="testimonial-name">Priya Jayaraman</div>
+          <div class="testimonial-event">College Event — Anna University</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-eyebrow">Get In Touch</div>
+  <div class="section-title">Book Your <em>Session</em></div>
+  <div class="contact-grid">
+    <div>
+      <div class="contact-info">
+        <h3>Let's Create Something Beautiful Together</h3>
+        <p>Whether it's your wedding day, a college event, or a dream pre-wedding shoot — we'd love to hear from you. Fill in the enquiry form and we'll get back to you within 24 hours.</p>
+      </div>
+      <ul class="contact-details">
+        <li>
+          <div class="contact-detail-icon"><i class="bi bi-geo-alt"></i></div>
+          <div>
+            <div class="contact-detail-label">Location</div>
+            <div class="contact-detail-value">Chennai, Tamil Nadu — Available Worldwide</div>
+          </div>
+        </li>
+        <li>
+          <div class="contact-detail-icon"><i class="bi bi-telephone"></i></div>
+          <div>
+            <div class="contact-detail-label">Phone / WhatsApp</div>
+            <div class="contact-detail-value">+91 81000 12234</div>
+          </div>
+        </li>
+        <li>
+          <div class="contact-detail-icon"><i class="bi bi-instagram"></i></div>
+          <div>
+            <div class="contact-detail-label">Instagram</div>
+            <div class="contact-detail-value">@kclicks_studio</div>
+          </div>
+        </li>
+        <li>
+          <div class="contact-detail-icon"><i class="bi bi-envelope"></i></div>
+          <div>
+            <div class="contact-detail-label">Email</div>
+            <div class="contact-detail-value">hello@kclicksstudio.com</div>
+          </div>
+        </li>
+      </ul>
+      <div class="social-links">
+        <a href="#" class="social-link" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+        <a href="#" class="social-link" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+        <a href="#" class="social-link" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+        <a href="#" class="social-link" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+      </div>
+    </div>
+
+    <div class="enquiry-form reveal">
+      <div class="form-title">Enquiry Form</div>
+      <div id="formContent">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name *</label>
+            <input type="text" id="fname" placeholder="Full name" required>
+          </div>
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" id="fphone" placeholder="+91 XXXXX XXXXX" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="femail" placeholder="your@email.com">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Event Type *</label>
+            <select id="fevent">
+              <option value="">Select event</option>
+              <option>Wedding</option>
+              <option>Pre-Wedding Shoot</option>
+              <option>Post-Wedding Shoot</option>
+              <option>Engagement</option>
+              <option>College Event</option>
+              <option>Birthday / Naming Ceremony</option>
+              <option>Corporate Event</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Event Date</label>
+            <input type="date" id="fdate">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Package Interested In</label>
+          <select id="fpackage">
+            <option value="">Select package (optional)</option>
+            <option>Elegance Suite — ₹60,000</option>
+            <option>Grand Suite — ₹75,000</option>
+            <option>Royal Suite — ₹1,20,000</option>
+            <option>Custom / Not sure yet</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea id="fmessage" placeholder="Tell us about your event, venue, any special requirements..."></textarea>
+        </div>
+        <button class="form-submit" onclick="submitForm()">
+          <i class="bi bi-send"></i> Send Enquiry
+        </button>
+      </div>
+      <div class="form-success" id="formSuccess">
+        <i class="bi bi-check-circle-fill"></i>
+        <h3>Enquiry Received!</h3>
+        <p>Thank you for reaching out. We'll contact you within 24 hours to discuss your special day.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;color:#fff;font-weight:600;">K Click<span style="color:var(--gold);">'s</span> Studio</div>
+      <p>Where moments become stories. Premium Photography & Video Production based in Chennai, available worldwide for your most special occasions.</p>
+      <div class="social-links" style="margin-top:1.2rem;">
+        <a href="#" class="social-link" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+        <a href="#" class="social-link" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+        <a href="#" class="social-link" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+        <a href="#" class="social-link" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul class="footer-links">
+        <li><a href="#">Wedding Photography</a></li>
+        <li><a href="#">Cinematic Videography</a></li>
+        <li><a href="#">Pre-Wedding Shoots</a></li>
+        <li><a href="#">Drone Aerial</a></li>
+        <li><a href="#">College & Events</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Packages</h4>
+      <ul class="footer-links">
+        <li><a href="#packages">Elegance Suite</a></li>
+        <li><a href="#packages">Grand Suite</a></li>
+        <li><a href="#packages">Royal Suite</a></li>
+        <li><a href="#contact">Custom Package</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul class="footer-links">
+        <li><a href="tel:+918100012234">+91 81000 12234</a></li>
+        <li><a href="#">@kclicks_studio</a></li>
+        <li><a href="#">Chennai, Tamil Nadu</a></li>
+        <li><a href="#">Available Worldwide</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 K Click's Studio. All rights reserved.</span>
+    <span>Crafted with <i class="bi bi-heart-fill" style="color:var(--gold);font-size:0.75rem"></i> in Chennai</span>
+  </div>
+</footer>
+
+<script>
+  // NAV SCROLL
+  const nav = document.getElementById('mainNav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // HAMBURGER
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  const hamIcon = document.getElementById('hamIcon');
+  let menuOpen = false;
+  hamburger.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    mobileMenu.classList.toggle('open', menuOpen);
+    hamIcon.className = menuOpen ? 'bi bi-x-lg' : 'bi bi-list';
+  });
+  function closeMobile() {
+    menuOpen = false;
+    mobileMenu.classList.remove('open');
+    hamIcon.className = 'bi bi-list';
+  }
+
+  // SCROLL REVEAL
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => observer.observe(r));
+
+  // PORTFOLIO FILTER
+  function filterPortfolio(btn, cat) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.portfolio-item').forEach(item => {
+      const match = cat === 'all' || item.dataset.cat === cat;
+      item.style.display = match ? 'block' : 'none';
+    });
+  }
+
+  // FORM SUBMIT
+  function submitForm() {
+    const name = document.getElementById('fname').value.trim();
+    const phone = document.getElementById('fphone').value.trim();
+    const event = document.getElementById('fevent').value;
+    if (!name || !phone || !event) {
+      alert('Please fill in your name, phone, and event type.');
+      return;
+    }
+    document.getElementById('formContent').style.display = 'none';
+    document.getElementById('formSuccess').style.display = 'block';
+  }
+
+  // SMOOTH CLOSE MOBILE ON RESIZE
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 768) closeMobile();
+  });
+
+  // PRELOADER FADE OUT
+  window.addEventListener('load', () => {
+    const preloader = document.getElementById('preloader');
+    setTimeout(() => {
+      preloader.classList.add('fade-out');
+    }, 1200);
+  });
+</script>
+</body>
+</html>
